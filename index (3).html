@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>Choʻqqi — matematika sarguzashti</title>
+<meta name="claude:search" content="Choʻqqi — 10–14 yoshli bolalar uchun bosqichma-bosqich matematik oʻyin. Oʻyinchi 8 ta lagerdan oʻtib tepaga chiqadi: tezkor hisob, koʻpaytirish, nomaʼlum son, qonuniyat, amallar tartibi, foiz, masala va mantiq. Alpinizm mavzusidagi mantiqiy viktorina.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800&family=Unbounded:wght@600;800&display=swap">
+<style>
+:root{--bg:#e9f4f1;--card:#fff;--ink:#12303a;--muted:#4f6b73;--deep:#0f4c5c;--accent:#e85d17;--accent-ink:#fff;--ok:#16895a;--bad:#c93a35;--line:#c5dcd7;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1d24;--card:#13303a;--ink:#e8f3f1;--muted:#9db8bd;--deep:#7fd1c2;--accent:#ff8a4c;--accent-ink:#1b1209;--ok:#4cd698;--bad:#ff7a73;--line:#25505d}}
+:root[data-theme="dark"]{--bg:#0b1d24;--card:#13303a;--ink:#e8f3f1;--muted:#9db8bd;--deep:#7fd1c2;--accent:#ff8a4c;--accent-ink:#1b1209;--ok:#4cd698;--bad:#ff7a73;--line:#25505d}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.5 'Nunito','Trebuchet MS',sans-serif}
+main{max-width:560px;margin:0 auto;padding:20px 16px 40px}
+h1,h2{font-family:'Unbounded','Trebuchet MS',sans-serif;line-height:1.15;margin:0}
+h1{font-size:30px;color:var(--deep)}
+h2{font-size:20px}
+p{margin:6px 0}
+.muted{color:var(--muted)}
+svg.hero{width:100%;height:auto;display:block;margin-bottom:8px}
+.camps{list-style:none;margin:18px 0 0;padding:0;display:flex;flex-direction:column;gap:10px}
+.camp{display:flex;align-items:center;gap:12px;width:86%;padding:12px 14px;border:2px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.camp:nth-child(even){margin-left:auto}
+.camp[disabled]{opacity:.45;cursor:not-allowed}
+.camp:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.num{flex:none;width:40px;height:40px;border-radius:50%;background:var(--deep);color:var(--card);display:grid;place-items:center;font:800 17px 'Unbounded',sans-serif}
+.camp b{display:block}
+.stars{margin-left:auto;color:var(--accent);letter-spacing:2px;white-space:nowrap}
+.panel{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:20px;margin-top:14px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.bar{height:12px;border-radius:6px;background:var(--line);overflow:hidden;margin:12px 0}
+.bar i{display:block;height:100%;background:var(--ok);width:0;transition:width .35s}
+.q{font:800 30px/1.3 'Unbounded',sans-serif;text-align:center;margin:18px 0;overflow-wrap:anywhere}
+.q.long{font:700 18px/1.5 'Nunito',sans-serif;text-align:left}
+input{width:100%;font:800 26px 'Nunito',sans-serif;padding:12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);text-align:center}
+.row{display:flex;gap:10px;margin-top:12px}
+button.b{flex:1;font:800 17px 'Nunito',sans-serif;padding:13px;border-radius:12px;border:0;cursor:pointer;background:var(--accent);color:var(--accent-ink)}
+button.b.alt{background:transparent;color:var(--deep);border:2px solid var(--line);flex:none}
+button.back{background:none;border:0;color:var(--deep);font:800 16px 'Nunito',sans-serif;cursor:pointer;padding:6px 0}
+.msg{min-height:3.2em;margin-top:12px;font-weight:700}
+.ok{color:var(--ok)}.bad{color:var(--bad)}
+.big{font-size:44px;text-align:center;margin:6px 0}
+@media (prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+const $=s=>document.querySelector(s);
+const r=(a,b)=>Math.floor(Math.random()*(b-a+1))+a;
+const pick=a=>a[r(0,a.length-1)];
+const LV=[
+{n:'Tezkor hisob',s:'Xotira va tezlik',g:()=>{if(r(0,1)){const a=r(120,899),b=r(25,99);return[`${a} + ${b}`,a+b,`Avval o‘nliklarni qo‘shing: ${a} + ${b-b%10} = ${a+b-b%10}, keyin ${b%10} ni qo‘shing.`]}const a=r(200,900),b=r(21,99);return[`${a} − ${b}`,a-b,`${b} ni ikki bo‘lakka ajrating: ${b-b%10} va ${b%10}, ikki marta ayiring.`]}},
+{n:'Koʻpaytirish',s:'Jadval va bo‘lish',g:()=>{const x=r(6,12),y=r(6,12);if(r(0,1))return[`${x} × ${y}`,x*y,`${x} × ${y} = ${x} × ${y-1} + ${x}. Oldingi javobdan foydalaning.`];return[`${x*y} ÷ ${x}`,y,`${x} ni nimaga ko‘paytirsak ${x*y} chiqadi?`]}},
+{n:'Nomaʼlum son',s:'Teskari fikrlash',g:()=>{const t=r(0,3),a=r(3,12),x=r(3,12),y=r(11,60);
+if(t==0)return[`? + ${y} = ${x+y}`,x,`Teskari amal: ${x+y} − ${y}.`];
+if(t==1)return[`${a} × ? = ${a*x}`,x,`Teskari amal: ${a*x} ÷ ${a}.`];
+if(t==2)return[`? − ${y} = ${x}`,x+y,`Teskari amal: ${x} + ${y}.`];
+return[`? ÷ ${a} = ${x}`,a*x,`Teskari amal: ${x} × ${a}.`]}},
+{n:'Qonuniyat',s:'Qoida topish',g:()=>{const t=r(0,4);let a,h,q;
+if(t==0){const s=r(2,20),d=r(3,9);a=[...Array(6)].map((_,i)=>s+i*d);h=`Har galgi farq bir xil. Ayirmani toping: ${a[1]} − ${a[0]}.`}
+else if(t==1){const s=r(1,4),m=pick([2,3]);a=[...Array(6)].map((_,i)=>s*m**i);h=`Har bir son oldingisidan ${m} marta katta.`}
+else if(t==2){const k=r(1,5);a=[...Array(6)].map((_,i)=>(k+i)**2);h='Bu sonlar butun sonlarning kvadratlari.'}
+else if(t==3){const s=r(1,10),p=r(2,5),u=r(6,9);a=[s];for(let i=1;i<7;i++)a.push(a[i-1]+(i%2?p:u));h=`Ayirmalar galma-gal ikki xil: ${p} va ${u}.`}
+else{const x=r(1,4),y=r(2,5);a=[x,y];for(let i=2;i<7;i++)a.push(a[i-1]+a[i-2]);h='Har bir son oldingi ikkitasining yig‘indisi.'}
+const ans=a.pop();return[a.join(',  ')+',  ?',ans,h]}},
+{n:'Amallar tartibi',s:'Qavs va ustuvorlik',g:()=>{const t=r(0,3),a=r(2,9),b=r(2,9),c=r(2,9);
+if(t==0)return[`${a} + ${b} × ${c}`,a+b*c,'Avval ko‘paytirish, keyin qo‘shish.'];
+if(t==1)return[`(${a} + ${b}) × ${c}`,(a+b)*c,'Avval qavs ichi.'];
+if(t==2){const x=r(5,9),y=r(5,9),z=r(2,4),w=r(2,4);return[`${x} × ${y} − ${z} × ${w}`,x*y-z*w,'Ikkala ko‘paytmani alohida hisoblang, so‘ng ayiring.']}
+const n=r(60,99),p=r(1,4),u=r(1,4),m=r(2,5);return[`${n} − (${p} + ${u}) × ${m}`,n-(p+u)*m,'Avval qavs, keyin ko‘paytirish, oxirida ayirish.']}},
+{n:'Kasr va foiz',s:'Qismlar bilan ishlash',g:()=>{if(r(0,1)){const p=pick([10,20,25,50]),n=r(2,10)*20;return[`${n} ning ${p}% i`,n*p/100,`${p}% = ${p}/100. ${n} ni 100 ga bo‘lib ${p} ga ko‘paytiring.`]}
+const d=pick([3,4,5,6]),k=r(1,d-1),n=d*r(2,12);return[`${n} ning ${k}/${d} qismi`,n/d*k,`Avval ${n} ni ${d} ga bo‘ling, keyin ${k} ga ko‘paytiring.`]}},
+{n:'Masalalar',s:'Matndan amalga',g:()=>{const t=r(0,2);
+if(t==0){const v=r(40,90),h=r(2,6);return[`Poyezd soatiga ${v} km yuradi. ${h} soatda necha km yuradi?`,v*h,'Masofa = tezlik × vaqt.',1]}
+if(t==1){const d=r(2,9)*1000,k=r(2,5),s=r(1,4)*1000;return[`Bitta daftar ${d} soʻm. ${k} ta daftar va ${s} soʻmlik bitta qalam olindi. Jami necha soʻm?`,d*k+s,'Avval daftarlar narxi, so‘ng qalamni qo‘shing.',1]}
+const n=5*r(4,8);return[`Sinfda ${n} nafar oʻquvchi bor. Ularning 2/5 qismi qiz bolalar. Oʻgʻil bolalar necha nafar?`,n-n/5*2,'Qizlar sonini toping, so‘ng jami sondan ayiring.',1]}},
+{n:'Mantiq',s:'Sirli topshiriqlar',g:()=>{const t=r(0,2);
+if(t==0){const a=r(15,40),b=r(5,a-3);return[`Ali va Vali jami ${a+b} ta olma yigʻdi. Ali Validan ${a-b} ta koʻp yigʻdi. Ali nechta olma yigʻdi?`,a,`Agar farqni olib tashlasak, ikkalasi teng bo‘ladi: (${a+b} − ${a-b}) ÷ 2 = Vali. Keyin farqni qo‘shing.`,1]}
+if(t==1){const x=r(3,15),m=r(2,5),c=r(2,9);return[`Men bir son oʻyladim. Uni ${m} ga koʻpaytirib, ${c} ni qoʻshsam ${x*m+c} chiqdi. Men qaysi sonni oʻylagandim?`,x,`Oxiridan boshlang: ${x*m+c} − ${c}, so‘ng ${m} ga bo‘ling.`,1]}
+const h=r(8,15),k=r(2,h-2);return[`Hovlida tovuqlar va quyonlar bor. Jami ${h} ta bosh va ${2*h+2*k} ta oyoq bor. Quyonlar nechta?`,k,`Hammasi tovuq bo‘lsa ${2*h} oyoq bo‘lardi. Ortiqcha oyoqlarni 2 ga bo‘ling: har bir quyon 2 ta ortiqcha oyoq beradi.`,1]}}
+];
+const GOAL=5,stars=Array(LV.length).fill(0);
+let S;
+function title(){const t=stars.reduce((a,b)=>a+b,0);return t<14?'Yangi alpinist':t<20?'Tajribali alpinist':'Choʻqqi sardori'}
+function map(){
+const done=stars.every(x=>x>0),open=stars.findIndex(x=>!x),tot=stars.reduce((a,b)=>a+b,0);
+const peak='<svg class="hero" viewBox="0 0 320 110" role="img" aria-label="Qorli tog‘ cho‘qqisi"><path d="M0 110 L90 38 L130 70 L200 8 L320 110Z" fill="var(--deep)"/><path d="M200 8 L176 34 L192 30 L202 42 L212 30 L226 36Z" fill="#fff"/><path d="M90 38 L74 54 L88 50 L96 58 L104 50Z" fill="#fff"/><circle cx="268" cy="30" r="14" fill="var(--accent)"/></svg>';
+$('#app').innerHTML=peak+'<h1>Choʻqqi</h1><p class="muted">Har bir lagerda yangi fikrlash ko‘nikmasini mashq qilasiz. Har lagerda 5 ta to‘g‘ri javob bering, 3 ta jon bilan.</p>'+
+(done?`<div class="panel"><div class="big">🏔️</div><h2>Choʻqqiga chiqdingiz!</h2><p>Unvoningiz: <b>${title()}</b>. Jami yulduz: ${tot}/${LV.length*3}.</p></div>`:'')+
+'<ol class="camps">'+LV.map((l,i)=>`<li style="display:contents"><button class="camp" data-i="${i}" ${i>(open<0?99:open)?'disabled':''}><span class="num">${i+1}</span><span><b>${l.n}</b><span class="muted">${l.s}</span></span><span class="stars" aria-label="${stars[i]} yulduz">${'★'.repeat(stars[i])}${'☆'.repeat(3-stars[i])}</span></button></li>`).reverse().join('')+'</ol>';
+document.querySelectorAll('.camp').forEach(b=>b.onclick=()=>start(+b.dataset.i));
+}
+function start(i){S={i,ok:0,lives:3,hints:0,hinted:false,cur:null,wait:false};ask()}
+function ask(){
+const c=LV[S.i].g();S.cur=c;S.hinted=false;S.wait=false;
+$('#app').innerHTML=`<button class="back" id="bk">← Xaritaga</button><div class="panel"><div class="top"><h2>${S.i+1}. ${LV[S.i].n}</h2><span aria-label="${S.lives} jon" id="lv">${'❤️'.repeat(S.lives)}${'🤍'.repeat(3-S.lives)}</span></div><div class="bar"><i style="width:${S.ok/GOAL*100}%"></i></div><p class="muted">To‘g‘ri javoblar: ${S.ok}/${GOAL}</p><div class="q${c[3]?' long':''}">${c[0]}${c[3]?'':' = ?'}</div><label class="muted" for="ans">Javobingiz</label><input id="ans" type="text" inputmode="numeric" autocomplete="off"><div class="row"><button class="b alt" id="hn">Maslahat</button><button class="b" id="go">Tekshirish</button></div><div class="msg" id="ms" aria-live="polite"></div></div>`;
+$('#bk').onclick=map;$('#go').onclick=check;
+$('#hn').onclick=()=>{if(S.wait)return;if(!S.hinted){S.hinted=true;S.hints++}$('#ms').className='msg';$('#ms').textContent='💡 '+S.cur[2]};
+$('#ans').onkeydown=e=>{if(e.key==='Enter')check()};
+$('#ans').focus();
+}
+function check(){
+const ms=$('#ms');
+if(S.wait){return next()}
+const v=$('#ans').value.trim().replace(',','.');
+if(v===''||isNaN(+v)){ms.className='msg bad';ms.textContent='Javobni son bilan yozing.';return}
+S.wait=true;$('#ans').disabled=true;
+if(+v===S.cur[1]){S.ok++;ms.className='msg ok';ms.textContent='✅ To‘g‘ri!';document.querySelector('.bar i').style.width=S.ok/GOAL*100+'%'}
+else{S.lives--;ms.className='msg bad';ms.innerHTML=`❌ Toʻgʻri javob: <b>${S.cur[1]}</b>. ${S.cur[2]}`;$('#lv').textContent='❤️'.repeat(S.lives)+'🤍'.repeat(3-S.lives)}
+$('#go').textContent=S.ok>=GOAL||S.lives<=0?'Davom etish':'Keyingi savol';
+}
+function next(){
+if(S.ok>=GOAL){const st=S.lives===3&&S.hints<=1?3:S.lives>=2?2:1;stars[S.i]=Math.max(stars[S.i],st);
+const last=S.i===LV.length-1;
+$('#app').innerHTML=`<div class="panel"><div class="big">${'⭐'.repeat(st)}</div><h2>${S.i+1}-lager zabt etildi!</h2><p>Siz “${LV[S.i].s}” ko‘nikmasini mashq qildingiz. ${st<3?'Jonlarni saqlab, maslahatsiz o‘tsangiz 3 yulduz olasiz.':'Mukammal natija!'}</p><div class="row"><button class="b" id="nx">${last?'Xaritaga':'Keyingi lager'}</button></div></div>`;
+$('#nx').onclick=()=>last?map():start(S.i+1)}
+else if(S.lives<=0){$('#app').innerHTML=`<div class="panel"><div class="big">🧗</div><h2>Lagerda dam oling</h2><p>Jonlar tugadi. Xato qilish — o‘rganishning bir qismi. Qaytadan urinib ko‘ring!</p><div class="row"><button class="b alt" id="mp">Xarita</button><button class="b" id="rt">Qayta urinish</button></div></div>`;
+$('#mp').onclick=map;$('#rt').onclick=()=>start(S.i)}
+else ask();
+}
+map();
+</script>
+</body>
+</html>
